@@ -1,0 +1,20 @@
+const express = require('express');
+const cors = require('cors');
+
+const healthRoutes = require('./routes/health.routes');
+const cropRoutes = require('./routes/crop.routes');
+const farmerRoutes = require('./routes/farmer.routes');
+const orderRoutes = require('./routes/order.routes');
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.use('/api/health', healthRoutes);
+app.use('/api/crops', cropRoutes);
+app.use('/api/farmers', farmerRoutes);
+app.use('/api/orders', orderRoutes);
+
+module.exports = app;
+
